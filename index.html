@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Attendance System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+
+<header>
+    <h1>QR Attendance System</h1>
+    <p>Smart Student Attendance Management</p>
+</header>
+
+<main>
+    <section class="card">
+        <h2>Register Student</h2>
+        <input type="text" id="studentName" placeholder="Enter student name">
+        <input type="text" id="studentId" placeholder="Enter student ID">
+        <button onclick="registerStudent()">Register Student</button>
+        <p id="registerMessage"></p>
+    </section>
+
+    <section class="card">
+        <h2>Student QR Code</h2>
+        <select id="studentSelect">
+            <option value="">Select a student</option>
+        </select>
+        <button onclick="generateQR()">Generate QR Code</button>
+        <div id="qrcode"></div>
+    </section>
+
+    <section class="card">
+        <h2>Scan QR Code</h2>
+        <div id="reader"></div>
+        <button onclick="startScanner()">Start Scanner</button>
+        <button class="stop" onclick="stopScanner()">Stop Scanner</button>
+        <p id="scanMessage"></p>
+    </section>
+
+    <section class="card">
+        <h2>Attendance Records</h2>
+        <button onclick="displayAttendance()">Refresh Records</button>
+        <button onclick="downloadCSV()">Download CSV Report</button>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceTable"></tbody>
+            </table>
+        </div>
+        <p id="totalAttendance">Total Attendance: 0</p>
+    </section>
+</main>
+
+<footer>
+    <p>QR Attendance System | JavaScript Web Project</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
